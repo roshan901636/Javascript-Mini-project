@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shape Area Calculator</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg,#84fab0,#8fd3f4);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.box{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    width:360px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+select, input, button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:15px;
+}
+
+button{
+    background:#4CAF50;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#45a049;
+}
+
+.result{
+    margin-top:15px;
+    text-align:center;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Area Calculator</h2>
+
+<select id="shape">
+    <option value="">Select Shape</option>
+    <option value="square">Square</option>
+    <option value="rectangle">Rectangle</option>
+    <option value="triangle">Triangle</option>
+    <option value="circle">Circle</option>
+</select>
+
+<div id="inputs"></div>
+
+<button id="calc">Calculate Area</button>
+
+<div class="result" id="formula"></div>
+<div class="result" id="area"></div>
+</div>
+
+<script>
+const shape = document.getElementById("shape");
+const inputs = document.getElementById("inputs");
+const formula = document.getElementById("formula");
+const area = document.getElementById("area");
+
+shape.addEventListener("change", () => {
+    inputs.innerHTML = "";
+    formula.textContent = "";
+    area.textContent = "";
+
+    if(shape.value === "square"){
+        inputs.innerHTML = '<input type="number" id="side" placeholder="Enter side">';
+    }
+
+    if(shape.value === "rectangle"){
+        inputs.innerHTML = `
+            <input type="number" id="length" placeholder="Enter length">
+            <input type="number" id="width" placeholder="Enter width">
+        `;
+    }
+
+    if(shape.value === "triangle"){
+        inputs.innerHTML = `
+            <input type="number" id="base" placeholder="Enter base">
+            <input type="number" id="height" placeholder="Enter height">
+        `;
+    }
+
+    if(shape.value === "circle"){
+        inputs.innerHTML = '<input type="number" id="radius" placeholder="Enter radius">';
+    }
+});
+
+document.getElementById("calc").addEventListener("click", () => {
+    let result;
+
+    if(shape.value === "square"){
+        let side = document.getElementById("side").value;
+        result = side * side;
+        formula.textContent = "Formula: Area = side × side";
+    }
+
+    if(shape.value === "rectangle"){
+        let l = document.getElementById("length").value;
+        let w = document.getElementById("width").value;
+        result = l * w;
+        formula.textContent = "Formula: Area = length × width";
+    }
+
+    if(shape.value === "triangle"){
+        let b = document.getElementById("base").value;
+        let h = document.getElementById("height").value;
+        result = (b * h) / 2;
+        formula.textContent = "Formula: Area = (base × height) / 2";
+    }
+
+    if(shape.value === "circle"){
+        let r = document.getElementById("radius").value;
+        result = Math.PI * r * r;
+        formula.textContent = "Formula: Area = π × radius²";
+    }
+
+    if(result){
+        area.textContent = "Area = " + result.toFixed(2);
+    }
+    inputs.querySelectorAll("input").forEach(input => input.value = "");
+});
+</script>
+
+</body>
+</html>

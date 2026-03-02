@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number Guess Game - Medium</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.game{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    width:350px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+input{
+    padding:10px;
+    width:70%;
+    border-radius:8px;
+    border:1px solid #ccc;
+    margin-top:10px;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    margin-top:10px;
+    cursor:pointer;
+    background:#667eea;
+    color:white;
+}
+
+button:hover{
+    background:#4e5fd1;
+}
+
+#message{
+    margin-top:15px;
+    font-weight:bold;
+}
+
+#history{
+    margin-top:10px;
+    color:#555;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+    <h1>🎯 Guess the Number</h1>
+    <p>Guess a number between <b>1 and 100</b></p>
+
+    <input type="number" id="guessInput" placeholder="Enter number">
+    <br>
+    <button onclick="checkGuess()">Guess</button>
+    <button onclick="restartGame()">Restart</button>
+
+    <div id="message"></div>
+    <p>Attempts: <span id="attempts">0</span></p>
+    <p id="history">Previous guesses: </p>
+</div>
+
+<script>
+let randomNumber = Math.floor(Math.random()*100)+1;
+let attempts = 0;
+
+function checkGuess(){
+    let guess = Number(document.getElementById("guessInput").value);
+    let message = document.getElementById("message");
+
+    if(!guess){
+        message.textContent = "Please enter a number!";
+        return;
+    }
+
+    attempts++;
+    document.getElementById("attempts").textContent = attempts;
+
+    document.getElementById("history").textContent += guess + " ";
+
+    if(guess === randomNumber){
+        message.textContent = "🎉 Correct! You guessed it!";
+        message.style.color = "green";
+    }
+    else if(guess > randomNumber){
+        message.textContent = "Too High!";
+        message.style.color = "red";
+    }
+    else{
+        message.textContent = "Too Low!";
+        message.style.color = "orange";
+    }
+}
+
+function restartGame(){
+    randomNumber = Math.floor(Math.random()*100)+1;
+    attempts = 0;
+    document.getElementById("attempts").textContent = 0;
+    document.getElementById("message").textContent = "";
+    document.getElementById("history").textContent = "Previous guesses: ";
+    document.getElementById("guessInput").value = "";
+}
+</script>
+
+</body>
+</html>

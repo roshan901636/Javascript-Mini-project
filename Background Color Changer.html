@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Background Color Changer</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#111;
+  transition:0.5s;
+}
+
+.container{
+  text-align:center;
+  background:white;
+  padding:40px 50px;
+  border-radius:20px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+h1{
+  margin-bottom:20px;
+}
+
+
+#colorCode{
+  font-size:24px;
+  font-weight:bold;
+  margin:20px 0;
+  padding:10px;
+  background:#f4f4f4;
+  border-radius:10px;
+}
+
+button{
+  padding:12px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  background:#333;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+  background:black;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Background Color Changer</h1>
+
+  <p>Generated Color:</p>
+  <div id="colorCode">#000000</div>
+
+  <button onclick="changeColor()">Change Color</button>
+</div>
+
+<script>
+function changeColor(){
+  let color = "#" + Math.random().toString(16).slice(2,8);
+
+  document.body.style.background = color;
+
+  document.getElementById("colorCode").textContent = color;
+}
+</script>
+
+</body>
+</html>

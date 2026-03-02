@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Character Counter</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg,#6a11cb,#2575fc);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.box{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    width:350px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+textarea{
+    width:100%;
+    height:120px;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    resize:none;
+    font-size:16px;
+}
+
+.counter{
+    margin-top:10px;
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+}
+
+#remaining{
+    color:green;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+<h2>Character Counter</h2>
+
+<textarea id="text" maxlength="150" placeholder="Type here..."></textarea>
+
+<div class="counter">
+<span>Typed: <span id="count">0</span></span>
+<span>Remaining: <span id="remaining">150</span></span>
+</div>
+</div>
+<script>
+const text = document.getElementById("text");
+const count = document.getElementById("count");
+const remaining = document.getElementById("remaining");
+
+const max = 150;
+
+text.addEventListener("input", () => {
+    let length = text.value.length;
+    count.textContent = length;
+    remaining.textContent = max - length;
+
+    if(length > 120){
+        remaining.style.color = "red";
+    } else {
+        remaining.style.color = "green";
+    }
+});
+</script>
+
+</body>
+</html>

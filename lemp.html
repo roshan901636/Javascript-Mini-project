@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Light ON/OFF</title>
+
+<style>
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0d0d0f;
+  font-family:Arial, sans-serif;
+  transition:0.5s;
+}
+
+body.on{
+  background:radial-gradient(circle,#2a2a4a,#0d0d1f);
+}
+
+.box{
+  text-align:center;
+  padding:30px 50px;
+  background:#111;
+  border-radius:15px;
+  color:white;
+  box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+.bulb{
+  width:120px;
+  height:160px;
+  margin:20px auto;
+  background:#1a1a2e;
+  border-radius:60px 60px 40px 40px;
+  position:relative;
+  transition:0.5s;
+}
+
+.bulb::after{
+  content:'';
+  position:absolute;
+  bottom:-20px;
+  left:25px;
+  width:70px;
+  height:30px;
+  background:#333;
+  border-radius:10px;
+}
+
+body.on .bulb{
+  background:#fff3a0;
+  box-shadow:0 0 40px #ffe066,0 0 80px #ffcc33;
+}
+button{
+  padding:10px 25px;
+  border:none;
+  border-radius:20px;
+  background:#ffe066;
+  font-weight:bold;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Light Control</h2>
+
+  <div class="bulb"></div>
+
+  <p id="status">Light is OFF</p>
+
+  <button onclick="toggleLight()">Toggle Light</button>
+</div>
+
+<script>
+let on = false;
+function toggleLight(){
+  on = !on;
+  document.body.classList.toggle("on");
+
+  document.getElementById("status").textContent =
+    on ? "Light is ON" : "Light is OFF";
+}
+</script>
+</body>
+</html>
